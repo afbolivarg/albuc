@@ -26,3 +26,11 @@ export function getBookDisplayCoverUrl(
     getCoverUrl(book.coverId ?? undefined, size)
   );
 }
+
+/** Open Library URL, used only when the R2 copy is missing or fails to load. */
+export function getBookFallbackCoverUrl(
+  book: { coverId?: number | null },
+  size: "S" | "M" | "L" = "M",
+): string | null {
+  return getCoverUrl(book.coverId ?? undefined, size);
+}

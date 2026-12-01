@@ -9,6 +9,8 @@ const COVER_RATIO = 282 / 188;
 
 export type Book3dCoverProps = {
   src?: string | null;
+  /** Used when `src` fails to load (e.g. R2 unavailable). */
+  fallbackSrc?: string | null;
   title?: string;
   className?: string;
   priority?: boolean;
@@ -25,6 +27,7 @@ function skipOptimize(src: string) {
 
 export function Book3dCover({
   src,
+  fallbackSrc,
   title,
   className,
   priority,
@@ -34,7 +37,11 @@ export function Book3dCover({
   loading,
   revealOnLoad = false,
 }: Book3dCoverProps) {
-  const coverSrc = src?.trim() ? src : null;
+  const primarySrc = src?.trim() ? src : null;
+  const fallback = fallbackSrc?.trim() ? fallbackSrc : null;
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const primaryFailed = primarySrc !== null && failedSrc === primarySrc;
+  const coverSrc = primaryFailed ? fallback : (primarySrc ?? fallback);
   const imageHeight = height ?? Math.round(width * COVER_RATIO);
   const [imageReady, setImageReady] = useState(!revealOnLoad);
 
@@ -74,6 +81,9 @@ export function Book3dCover({
               sizes={sizes}
               loading={priority ? undefined : loading}
               onLoad={() => setImageReady(true)}
+              onError={() => {
+                if (coverSrc === primarySrc) setFailedSrc(coverSrc);
+              }}
               className={cn(
                 "h-full w-full object-cover",
                 revealOnLoad && "transition-opacity duration-200",

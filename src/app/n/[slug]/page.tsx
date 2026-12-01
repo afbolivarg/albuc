@@ -11,7 +11,10 @@ import {
   resolvePublicLocaleFrom,
 } from "@/lib/public-metadata";
 import { publicProfilePath } from "@/lib/sharing";
-import { getBookDisplayCoverUrl } from "@/lib/covers";
+import {
+  getBookDisplayCoverUrl,
+  getBookFallbackCoverUrl,
+} from "@/lib/covers";
 import { PublicNoteMarkdown } from "./public-note-markdown";
 
 type PageProps = {
@@ -63,6 +66,7 @@ export default async function PublicNotePage({
       <div className="mt-6 flex items-start gap-5">
         <Book3dCover
           src={cover}
+          fallbackSrc={getBookFallbackCoverUrl(book, "L")}
           title={book.title}
           className="w-[92px] shrink-0"
           width={92}

@@ -10,7 +10,10 @@ import {
   resolvePublicLocaleFrom,
 } from "@/lib/public-metadata";
 import { profileHandleFromParam, publicNotePath } from "@/lib/sharing";
-import { getBookDisplayCoverUrl } from "@/lib/covers";
+import {
+  getBookDisplayCoverUrl,
+  getBookFallbackCoverUrl,
+} from "@/lib/covers";
 
 type PageProps = {
   params: Promise<{ handle: string }>;
@@ -64,6 +67,7 @@ export default async function PublicProfilePage({
                 >
                   <Book3dCover
                     src={cover}
+                    fallbackSrc={getBookFallbackCoverUrl(book, "M")}
                     title={book.title}
                     className="w-[58px] shrink-0"
                     width={58}

@@ -5,7 +5,10 @@ import Link from "next/link";
 import { Book3dCover } from "@/components/book-3d-cover";
 import type { Book } from "@/lib/db/schema";
 import { useT } from "@/lib/i18n/client";
-import { getBookDisplayCoverUrl } from "@/lib/covers";
+import {
+  getBookDisplayCoverUrl,
+  getBookFallbackCoverUrl,
+} from "@/lib/covers";
 import { NoteShareControls } from "./note-share-controls";
 import { RatingSelector } from "./rating-selector";
 import { StatusSelector } from "./status-selector";
@@ -35,6 +38,7 @@ export function BookSidebar({ book }: { book: Book }) {
       <div className="flex gap-4 px-5 pb-5 md:flex-col md:items-center md:gap-5 md:pt-2">
         <Book3dCover
           src={coverUrl}
+          fallbackSrc={getBookFallbackCoverUrl(book, "L")}
           title={book.title}
           className="w-[80px] shrink-0 md:w-[160px]"
           width={160}
